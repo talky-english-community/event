@@ -172,7 +172,7 @@
     peserta.appendChild(buat('b', null, entri.peserta));
     var jumlahFoto = buat('span');
     jumlahFoto.appendChild(buat('b', null, foto.length));
-    jumlahFoto.appendChild(document.createTextNode(foto.length === 1 ? ' foto' : ' foto'));
+    jumlahFoto.appendChild(document.createTextNode(' foto'));
     foot.appendChild(peserta);
     foot.appendChild(jumlahFoto);
     body.appendChild(foot);
@@ -191,8 +191,6 @@
   }
 
   function renderGrid() {
-    if (!state.kegiatan.length) { return; }
-
     var tampil = state.kegiatan.filter(cocok);
     el.grid.textContent = '';
 

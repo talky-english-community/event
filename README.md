@@ -179,10 +179,26 @@ python3 -m venv .venv && .venv/bin/pip install Pillow
 .venv/bin/python scripts/pasang-foto.py foto1.jpg foto2.jpg foto3.jpg foto4.jpg foto5.jpg
 ```
 
-Urutan argumen menentukan nama hasil: argumen pertama menjadi
-`images/kegiatan-01.jpg`, dan seterusnya sampai `kegiatan-05.jpg`. Skrip menyalin
-file apa adanya (tanpa crop, tanpa resize), memeriksa bahwa file adalah gambar
-valid, lalu mengisi `lebar` dan `tinggi` di `data/kegiatan.json`.
+Jumlah file bebas, satu atau berapa pun. Urutan argumen menentukan nomor file.
+Skrip memakai nomor terbesar yang sudah ada di `images/` lalu menambah satu,
+jadi sesi berikutnya tidak menimpa foto sesi lama. Bila `images/` berisi
+`kegiatan-01.jpg` sampai `kegiatan-05.jpg`, lima foto baru menjadi
+`kegiatan-06.jpg` sampai `kegiatan-10.jpg`.
+
+Awalan nama bisa diganti, misalnya untuk sesi dengan nama sendiri:
+
+```bash
+.venv/bin/python scripts/pasang-foto.py --prefix latihan-kerja fotoA.jpg fotoB.jpg
+```
+
+Hasilnya `images/latihan-kerja-01.jpg` dan `images/latihan-kerja-02.jpg`. Nomor
+awal bisa dipaksa dengan `--mulai 20`. Skrip tidak pernah menimpa file yang sudah
+ada.
+
+Skrip menyalin file apa adanya (tanpa crop, tanpa resize), memeriksa bahwa file
+adalah gambar valid, lalu mengisi `lebar` dan `tinggi` di `data/kegiatan.json`
+untuk nama file yang sudah ada di JSON. Bila entri JSON-nya ditempel setelah
+foto disalin, jalankan `scripts/cek-ukuran.py --tulis`.
 
 Bila dua foto hampir sama, cek dulu mana yang lebih tajam:
 
