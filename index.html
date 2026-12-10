@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Katalog Kegiatan — Talky Pekanbaru</title>
+  <meta name="description" content="Dokumentasi kegiatan komunitas Talky, klub berbicara bahasa Inggris di Pekanbaru.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#katalog">Lompat ke katalog</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">T</span>
+        <div class="brand-text">
+          <h1>Talky</h1>
+          <p>Klub berbicara bahasa Inggris &middot; Pekanbaru</p>
+        </div>
+      </div>
+
+      <dl class="stats" aria-label="Statistik keseluruhan">
+        <div class="stat">
+          <dt>Sesi</dt>
+          <dd id="stat-sesi">–</dd>
+        </div>
+        <div class="stat">
+          <dt>Foto</dt>
+          <dd id="stat-foto">–</dd>
+        </div>
+        <div class="stat">
+          <dt>Total peserta</dt>
+          <dd id="stat-peserta">–</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="wrap">
+      <p class="data-note" role="note">
+        <strong>Data contoh.</strong> Tanggal, jumlah peserta, dan catatan di bawah
+        adalah contoh yang harus diganti pemilik dengan data asli.
+        Statistik di atas selalu menampilkan total keseluruhan, tidak ikut filter.
+      </p>
+    </div>
+  </header>
+
+  <main class="wrap" id="katalog">
+    <section class="controls" aria-label="Filter dan pencarian">
+      <div class="field search-field">
+        <label for="cari">Cari judul atau catatan</label>
+        <input id="cari" type="search" name="cari" placeholder="Contoh: percakapan, perkenalan"
+               autocomplete="off" spellcheck="false">
+      </div>
+
+      <div class="field">
+        <span class="field-label" id="filter-label">Kategori / tema</span>
+        <div class="chips" id="chips" role="group" aria-labelledby="filter-label"></div>
+      </div>
+    </section>
+
+    <details class="builder" id="builder">
+      <summary>
+        <span class="builder-title">Tambah sesi baru</span>
+        <span class="builder-hint">Isi form, salin JSON, tempel ke data/kegiatan.json</span>
+      </summary>
+
+      <form class="builder-form" id="form-sesi" novalidate>
+        <div class="builder-grid">
+          <label class="field">
+            <span class="field-label">Judul sesi *</span>
+            <input id="f-judul" name="judul" maxlength="120" autocomplete="off">
+          </label>
+          <label class="field">
+            <span class="field-label">Tanggal *</span>
+            <input id="f-tanggal" name="tanggal" type="date">
+          </label>
+          <label class="field">
+            <span class="field-label">Kategori / tema *</span>
+            <input id="f-kategori" name="kategori" maxlength="60" list="daftar-kategori" autocomplete="off">
+          </label>
+          <label class="field">
+            <span class="field-label">Lokasi</span>
+            <input id="f-lokasi" name="lokasi" maxlength="120" autocomplete="off">
+          </label>
+          <label class="field">
+            <span class="field-label">Jumlah peserta *</span>
+            <input id="f-peserta" name="peserta" type="number" min="0" step="1" inputmode="numeric">
+          </label>
+          <label class="field">
+            <span class="field-label">ID (otomatis, boleh diubah)</span>
+            <input id="f-id" name="id" maxlength="60" autocomplete="off">
+          </label>
+        </div>
+
+        <datalist id="daftar-kategori"></datalist>
+
+        <label class="field">
+          <span class="field-label">Catatan singkat</span>
+          <textarea id="f-catatan" name="catatan" rows="2" maxlength="400"></textarea>
+        </label>
+
+        <fieldset class="foto-set">
+          <legend class="field-label">Foto</legend>
+          <div class="foto-rows" id="foto-rows"></div>
+          <button type="button" class="chip" id="tambah-foto">Tambah foto</button>
+        </fieldset>
+
+        <p class="builder-error" id="builder-error" role="alert" hidden></p>
+
+        <div class="builder-actions">
+          <button type="submit" class="btn-primary">Buat JSON</button>
+          <button type="button" class="chip" id="salin-json" disabled>Salin JSON</button>
+          <span class="builder-status" id="builder-status" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+
+      <div class="builder-out" id="builder-out" hidden>
+        <p class="builder-hint">
+          Tempelkan objek ini di dalam array <code>"kegiatan"</code> pada
+          <code>data/kegiatan.json</code>. Untuk mengisi <code>lebar</code> dan
+          <code>tinggi</code>, jalankan <code>scripts/pasang-foto.py</code>.
+        </p>
+        <pre class="json-out"><code id="json-out"></code></pre>
+      </div>
+    </details>
+
+    <p class="result-count" id="result-count" role="status" aria-live="polite"></p>
+
+    <section class="grid" id="grid" aria-label="Daftar sesi"></section>
+
+    <p class="empty" id="empty" hidden>
+      Tidak ada sesi yang cocok. Coba kata kunci lain atau pilih kategori
+      <em>Semua</em>.
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Katalog kegiatan Talky &middot; dokumentasi komunitas, bukan arsip resmi.</p>
+    </div>
+  </footer>
+
+  <dialog class="modal" id="modal" aria-labelledby="modal-title">
+    <div class="modal-inner">
+      <header class="modal-head">
+        <div>
+          <h2 id="modal-title">Judul sesi</h2>
+          <p class="modal-meta" id="modal-meta"></p>
+        </div>
+        <button class="icon-btn" type="button" id="modal-close" aria-label="Tutup detail sesi">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </header>
+
+      <div class="modal-body">
+        <figure class="viewer">
+          <img id="viewer-img" alt="">
+          <button class="nav-btn nav-prev" type="button" id="prev" aria-label="Foto sebelumnya">
+            <span aria-hidden="true">&#8249;</span>
+          </button>
+          <button class="nav-btn nav-next" type="button" id="next" aria-label="Foto berikutnya">
+            <span aria-hidden="true">&#8250;</span>
+          </button>
+        </figure>
+
+        <p class="viewer-caption" id="viewer-caption"></p>
+        <p class="viewer-count" id="viewer-count"></p>
+
+        <div class="thumbs" id="thumbs" role="group" aria-label="Pilih foto"></div>
+
+        <div class="modal-notes">
+          <h3>Catatan sesi</h3>
+          <p id="modal-catatan"></p>
+          <dl class="modal-facts">
+            <div><dt>Tanggal</dt><dd id="fact-tanggal"></dd></div>
+            <div><dt>Tema</dt><dd id="fact-tema"></dd></div>
+            <div><dt>Lokasi</dt><dd id="fact-lokasi"></dd></div>
+            <div><dt>Peserta</dt><dd id="fact-peserta"></dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

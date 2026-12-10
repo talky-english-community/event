@@ -1,0 +1,53 @@
+{
+  "versi": 2,
+  "catatan": "Satu sesi, lima foto dari satu pertemuan yang sama. Tanggal, jumlah peserta, lokasi, dan catatan masih CONTOH. Ganti dengan data asli, lalu ubah \"contoh\" menjadi false. Kolom \"lebar\" dan \"tinggi\" harus diisi dari ukuran file asli (lihat scripts/cek-ukuran.py).",
+  "kegiatan": [
+    {
+      "id": "sesi-pertemuan-01",
+      "contoh": true,
+      "judul": "Sesi Pertemuan Talky (judul contoh)",
+      "tanggal": "2026-11-07",
+      "kategori": "Pertemuan Rutin",
+      "lokasi": "Kafe di Pekanbaru (nama tempat belum dicatat)",
+      "peserta": 13,
+      "catatan": "Catatan contoh: satu pertemuan di ruang kafe yang sama. Lima foto diambil pada suasana yang sama, dari meja panjang sampai meja registrasi. Ganti catatan ini dengan isi sesi yang sebenarnya.",
+      "foto": [
+        {
+          "file": "kegiatan-01.jpg",
+          "lebar": null,
+          "tinggi": null,
+          "alt": "Sekitar selusin peserta duduk mengelilingi meja kayu panjang di dalam ruang kafe. Peserta terdekat memakai sweter rajut krem dan memberi tanda dua jari ke kamera. Di dinding belakang ada papan tulis putih dengan catatan jadwal, pintu kayu berwarna biru tosca, dan papan biru kecil bertulisan ENGLISH AREA. Sebagian peserta memakai name tag.",
+          "keterangan": "Peserta berfoto bersama di meja panjang."
+        },
+        {
+          "file": "kegiatan-02.jpg",
+          "lebar": null,
+          "tinggi": null,
+          "alt": "Peserta yang sama di meja panjang, sebagian memberi tanda dua jari ke kamera. Satu peserta di sisi kanan memegang cetakan foto berukuran kecil. Peserta terdekat di depan tersenyum ke kamera. Papan tulis, papan ENGLISH AREA, dan pintu biru terlihat di latar.",
+          "keterangan": "Foto bersama dari sisi lain meja; satu peserta memegang cetakan foto."
+        },
+        {
+          "file": "kegiatan-03.jpg",
+          "lebar": null,
+          "tinggi": null,
+          "alt": "Peserta di meja panjang berfoto bersama. Dua peserta di baris depan mengangkat jempol ke kamera, peserta lain memberi tanda dua jari. Laptop, botol air, dan gelas ada di atas meja. Papan tulis putih dan papan ENGLISH AREA terlihat di latar.",
+          "keterangan": "Pose jempol dari peserta di baris depan."
+        },
+        {
+          "file": "kegiatan-04.jpg",
+          "lebar": null,
+          "tinggi": null,
+          "alt": "Peserta di meja panjang membentuk huruf L dengan ibu jari dan telunjuk di depan mata, diarahkan ke kamera. Name tag terlihat di baju beberapa peserta. Di latar ada papan tulis putih dengan catatan jadwal, papan ENGLISH AREA, dan hiasan anyaman di dinding.",
+          "keterangan": "Pose huruf L bersama setelah sesi."
+        },
+        {
+          "file": "kegiatan-05.jpg",
+          "lebar": null,
+          "tinggi": null,
+          "alt": "Enam peserta duduk berjajar di sisi meja kayu panjang. Di atas meja ada papan akrilik bertulisan Talky REGISTER HERE dengan kode QR, papan merah kecil bertulisan RESERVED, gelas, ponsel, dan tanaman kecil. Latar: pintu dan jendela kayu berwarna biru, kursi, dan tanaman gantung di dalam kafe.",
+          "keterangan": "Meja registrasi dengan papan REGISTER HERE dan kode QR."
+        }
+      ]
+    }
+  ]
+}
